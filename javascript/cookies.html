@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🍪 JavaScript Cookie Example - Theme</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+      margin: 20px;
+    }
+    .controls {
+      margin-bottom: 20px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .light-btn { background: #f0f0f0; }
+    .dark-btn { background: #333; color: white; }
+    .delete-btn { background: crimson; color: white; }
+    #log {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      min-height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🍪 JavaScript Cookie Example - Save Theme</h2>
+  
+  <div class="controls">
+    <button class="light-btn" onclick="setCookie('theme','light',7)">🌞 Set Light Mode</button>
+    <button class="dark-btn" onclick="setCookie('theme','dark',7)">🌙 Set Dark Mode</button>
+    <button onclick="getTheme()">🎨 Get Theme</button>
+    <button class="delete-btn" onclick="deleteCookie('theme')">🗑️ Delete Theme</button>
+  </div>
+
+  <div id="log">Cookie actions will appear here...</div>
+
+  <script>
+    // Function to set a cookie
+    function setCookie(name, value, days) {
+      let d = new Date();
+      d.setTime(d.getTime() + (days*24*60*60*1000));
+      let expires = "expires=" + d.toUTCString();
+      document.cookie = name + "=" + value + ";" + expires + ";path=/";
+      log("✔ Cookie '" + name + "' set to '" + value + "'");
+      applyTheme(value);
+    }
+
+    // Function to get a cookie
+    function getCookie(name) {
+      let cname = name + "=";
+      let decodedCookie = decodeURIComponent(document.cookie);
+      let ca = decodedCookie.split(';');
+      for(let i = 0; i < ca.length; i++) {
+        let c = ca[i].trim();
+        if (c.indexOf(cname) === 0) {
+          return c.substring(cname.length, c.length);
+        }
+      }
+      return "";
+    }
+
+    // Function to delete a cookie
+    function deleteCookie(name) {
+      document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      log("🗑️ Cookie '" + name + "' deleted.");
+      document.body.style.background = "white";
+      document.body.style.color = "black";
+    }
+
+    // Function to apply theme
+    function applyTheme(theme) {
+      if(theme === "dark") {
+        document.body.style.background = "#121212";
+        document.body.style.color = "#ffffff";
+      } else if(theme === "light") {
+        document.body.style.background = "#ffffff";
+        document.body.style.color = "#000000";
+      }
+    }
+
+    // Function to show log
+    function log(message) {
+      let logBox = document.getElementById("log");
+      logBox.innerHTML += "<br>" + message;
+    }
+
+    // Function to get theme and apply
+    function getTheme() {
+      let theme = getCookie("theme");
+      if(theme) {
+        log("🎨 Cookie found: theme = " + theme);
+        applyTheme(theme);
+      } else {
+        log("⚠ No theme cookie found.");
+      }
+    }
+
+    // Apply theme on page load if cookie exists
+    window.onload = function() {
+      let theme = getCookie("theme");
+      if(theme) {
+        applyTheme(theme);
+        log("✔ Theme applied from cookie: " + theme);
+      }
+    };
+  </script>
+</body>
+</html>

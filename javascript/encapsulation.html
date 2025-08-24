@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Encapsulation Example</title>
+</head>
+<body>
+  <h2>Encapsulation using Function</h2>
+  <script>
+    function BankAccount(balance) {
+      let amount = balance; // private variable
+      this.deposit = function(value) {
+        amount += value;
+      };
+      this.getBalance = function() {
+        return amount;
+      };
+    }
+    let acc = new BankAccount(1000);
+    acc.deposit(500);
+    document.write("Balance: " + acc.getBalance());
+  </script>
+</body>
+</html>

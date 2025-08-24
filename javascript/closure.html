@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Closure Example</title>
+</head>
+<body>
+  <h2>Closure</h2>
+  <script>
+    function outer() {
+      let count = 0;
+      return function inner() {
+        count++;
+        return count;
+      };
+    }
+    let counter = outer();
+    document.write("First call: " + counter() + "<br>");
+    document.write("Second call: " + counter() + "<br>");
+  </script>
+</body>
+</html>

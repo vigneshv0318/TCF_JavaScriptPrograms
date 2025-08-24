@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Get by Name</title>
+</head>
+<body>
+  <input type="text" name="username" value="Vignesh">
+  <input type="text" name="username" value="Kumar">
+  <button onclick="showValues()">Get Values</button>
+  <p id="result"></p>
+
+  <script>
+    function showValues() {
+      let elements = document.getElementsByName("username");
+      let values = "";
+      for(let i=0; i<elements.length; i++){
+        values += elements[i].value + " ";
+      }
+      document.getElementById("result").innerText = values;
+    }
+  </script>
+</body>
+</html>
